@@ -3,6 +3,8 @@ import axios from "axios";
 import jsPDF from "jspdf";
 import { useUser } from "@/context/UserContext";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const AnalyzeResume = () => {
     const { user } = useUser();
     const [file, setFile] = useState(null);
@@ -33,10 +35,13 @@ const AnalyzeResume = () => {
         setError("");
 
         try {
-            const response = await axios.post("http://localhost:3000/analyze-resume/", formData, {
-                headers: { "Content-Type": "multipart/form-data" },
-                withCredentials: true,
-            });
+            const response = await axios.post(
+    `${API_URL}/analyze-resume/`,
+    formData,
+    {
+        withCredentials: true,
+    }
+);
 
             setAnalysis(response.data.analysis);
             setResumeScore(response.data.resumeScore);
