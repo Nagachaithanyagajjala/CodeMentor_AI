@@ -3,6 +3,8 @@ import axios from "axios";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from "recharts";
 import { useTheme } from "@/context/ThemeContext";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const WeeklyProgressChart = () => {
   const { isDarkMode } = useTheme();
   const [chartData, setChartData] = useState([]);
@@ -12,9 +14,9 @@ const WeeklyProgressChart = () => {
   useEffect(() => {
     const fetchWeeklyProgress = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/progress/weekly", {
-          withCredentials: true,
-        });
+        const res = await axios.get(`${API_URL}/api/progress/weekly`, {
+  withCredentials: true,
+});
 
         // Transform data for chart
         const data = res.data.weeksData.map((item) => ({
