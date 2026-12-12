@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export function CodingProfileForm() {
   const [leetcodeId, setLeetcodeId] = useState("");
   const [hackerrankId, setHackerrankId] = useState("");
@@ -22,7 +24,7 @@ export function CodingProfileForm() {
 
   const fetchProfile = async () => {
     try {
-      const response = await axios.get("http://localhost:3000/api/coding-profile", {
+      const response = await axios.get(`${API_URL}/api/coding-profile`, {
         withCredentials: true,
       });
       setLeetcodeId(response.data.leetcodeId || "");
@@ -45,7 +47,7 @@ export function CodingProfileForm() {
 
     try {
       await axios.put(
-        "http://localhost:3000/api/coding-profile",
+        `${API_URL}/api/coding-profile`,
         {
           leetcodeId,
           hackerrankId,
@@ -74,7 +76,7 @@ export function CodingProfileForm() {
 
     try {
       await axios.post(
-        "http://localhost:3000/api/coding-profile/refresh",
+        `${API_URL}/api/coding-profile/refresh`,
         {},
         {
           withCredentials: true,
