@@ -3,6 +3,8 @@ import axios from "axios";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export function DailyRecommendations() {
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,20 +14,20 @@ export function DailyRecommendations() {
   }, []);
 
   const fetchRecommendations = async () => {
-    try {
-      const response = await axios.get(
-        "http://localhost:3000/api/coding-profile/recommendations",
-        {
-          withCredentials: true,
-        }
-      );
-      setRecommendations(response.data.recommendations || []);
-    } catch (error) {
-      console.error("Failed to fetch recommendations:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const response = await axios.get(
+      `${API_URL}/api/coding-profile/recommendations`,
+      {
+        withCredentials: true,
+      }
+    );
+    setRecommendations(response.data.recommendations || []);
+  } catch (error) {
+    console.error("Failed to fetch recommendations:", error);
+  } finally {
+    setLoading(false);
+  }
+};
 
   if (loading) {
     return <div className="text-center py-8">Loading recommendations...</div>;
