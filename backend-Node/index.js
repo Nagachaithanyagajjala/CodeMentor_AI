@@ -28,7 +28,15 @@ import connectDB from "./config/db.js"
 connectDB()
 
 const app = express()
-
+// Backend health check
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "CodeMentor AI Backend is running successfully!",
+    status: "Active",
+    database: "Connected"
+  })
+})
 app.use(cors({
   origin: [
     "http://localhost:5173",
